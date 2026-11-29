@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order &amp; Delivery — BEKA FASHION</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-badge">BF</span>
+        <span class="logo-text">BEKA <span class="logo-accent">FASHION</span></span>
+      </a>
+      <nav class="top-nav">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Collections</a>
+        <a href="products.html">Shop Items</a>
+        <a href="order.html" class="active">Order &amp; Pay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-head">
+        <h1>Order, Payment &amp; Delivery</h1>
+        <p>Review your selected item, choose Bank or Telebirr, upload your payment receipt screenshot, and submit your order.</p>
+      </div>
+
+      <div class="order-grid">
+        <!-- Left Column: Selected Item & Total Calculation -->
+        <div>
+          <div class="panel-card">
+            <h2>1. Order Summary</h2>
+            <div class="selected-item-box">
+              <img id="itemImg" src="images/men1.jpg" alt="Selected Fashion Item" onerror="this.src='images/boutique.jpg'" />
+              <div>
+                <h3 id="itemName">Oversized Graphic Hoodie</h3>
+                <p id="itemUnitPrice" style="color: #52525b; font-weight: 600;">2,400 ETB</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sizeSelect">Select Size</label>
+              <select id="sizeSelect" class="form-control">
+                <option value="S">Small (S)</option>
+                <option value="M" selected>Medium (M)</option>
+                <option value="L">Large (L)</option>
+                <option value="XL">Extra Large (XL)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="qtyInput">Quantity</label>
+              <input id="qtyInput" type="number" min="1" max="20" value="1" class="form-control" oninput="recalculateTotal()" />
+            </div>
+
+            <div class="summary-row">
+              <span>Items Subtotal</span>
+              <strong id="subtotalText">2,400 ETB</strong>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <strong id="deliveryText">150 ETB</strong>
+            </div>
+            <div class="summary-row total">
+              <span>Total Payment</span>
+              <span id="totalText">2,550 ETB</span>
+            </div>
+          </div>
+
+          <!-- Confirmation Receipt Card -->
+          <div id="confirmationCard" class="receipt-card">
+            <h2>Order Confirmed!</h2>
+            <p style="margin-bottom: 12px;">Thank you for ordering from <strong>BEKA FASHION</strong>. Your order and payment screenshot have been recorded.</p>
+            <div id="confirmationDetails" style="font-size: 0.94rem; line-height: 1.7;"></div>
+            <div style="margin-top: 12px;">
+              <strong>Uploaded Payment Receipt:</strong><br />
+              <img id="confirmedReceiptImg" class="receipt-preview" style="display: block;" alt="Confirmed Payment Receipt" />
+            </div>
+            <br />
+            <a href="categories.html" class="cta-btn" style="font-size: 0.95rem; padding: 12px 22px;">Continue Shopping</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Delivery Details, Payment & Receipt Screenshot -->
+        <div class="panel-card">
+          <h2>2. Delivery &amp; Payment Details</h2>
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="form-group">
+              <label for="customerName">Full Name</label>
+              <input id="customerName" type="text" required placeholder="Enter your full name" class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Phone Number</label>
+              <input id="customerPhone" type="tel" required placeholder="09XXXXXXXX" class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <label for="deliveryAddress">Delivery Address (City / Sub-city / Landmark)</label>
+              <input id="deliveryAddress" type="text" required placeholder="e.g. Bahir Dar, Kebele 14, near..." class="form-control" />
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod">Choose Payment Method</label>
+              <select id="paymentMethod" class="form-control" onchange="togglePaymentDetails()">
+                <option value="bank">Bank Transfer (CBE / Dashen / Awash)</option>
+                <option value="telebirr">Telebirr Mobile Money</option>
+              </select>
+            </div>
+
+            <div id="bankDetailsBox" class="payment-box">
+              <strong>BEKA FASHION Bank Account Details:</strong><br />
+              Bank: <strong>Commercial Bank of Ethiopia (CBE)</strong><br />
+              Account Number: <strong>1000123456789</strong><br />
+              Account Name: <strong>BEKA FASHION</strong><br />
+              <span style="color: #b45309; font-size: 0.84rem;">Transfer the exact Total Payment above, then upload your receipt screenshot below.</span>
+            </div>
+
+            <div id="telebirrDetailsBox" class="payment-box" style="display: none;">
+              <strong>BEKA FASHION Telebirr Details:</strong><br />
+              Telebirr Number: <strong>0911000000</strong><br />
+              Account Name: <strong>BEKA FASHION</strong><br />
+              <span style="color: #b45309; font-size: 0.84rem;">Send the exact Total Payment via Telebirr, then upload your screenshot below.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="receiptFile">Upload Payment Receipt Screenshot (Required)</label>
+              <input id="receiptFile" type="file" accept="image/*" required class="form-control" onchange="previewReceipt(event)" />
+              <img id="receiptPreview" class="receipt-preview" alt="Payment Receipt Preview" />
+            </div>
+
+            <button type="submit" class="submit-order-btn">Confirm &amp; Place Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 BEKA FASHION — Fashion Store &amp; Delivery</p>
+    </div>
+  </footer>
+
+  <script>
+    const DELIVERY_FEE = 150;
+    let selectedItem = {
+      id: "m1",
+      name: "Oversized Graphic Hoodie",
+      price: 2400,
+      image: "images/men1.jpg"
+    };
+    let uploadedReceiptDataUrl = "";
+
+    const saved = localStorage.getItem("bekaSelectedItem");
+    if (saved) {
+      try {
+        selectedItem = JSON.parse(saved);
+      } catch (e) {}
+    }
+
+    document.getElementById("itemImg").src = selectedItem.image;
+    document.getElementById("itemName").textContent = selectedItem.name;
+    document.getElementById("itemUnitPrice").textContent =
+      selectedItem.price.toLocaleString() + " ETB";
+
+    function recalculateTotal() {
+      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value, 10) || 1);
+      const subtotal = selectedItem.price * qty;
+      const total = subtotal + DELIVERY_FEE;
+
+      document.getElementById("subtotalText").textContent = subtotal.toLocaleString() + " ETB";
+      document.getElementById("deliveryText").textContent = DELIVERY_FEE.toLocaleString() + " ETB";
+      document.getElementById("totalText").textContent = total.toLocaleString() + " ETB";
+      return { qty, subtotal, total };
+    }
+
+    function togglePaymentDetails() {
+      const method = document.getElementById("paymentMethod").value;
+      document.getElementById("bankDetailsBox").style.display = method === "bank" ? "block" : "none";
+      document.getElementById("telebirrDetailsBox").style.display = method === "telebirr" ? "block" : "none";
+    }
+
+    function previewReceipt(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedReceiptDataUrl = e.target.result;
+        const preview = document.getElementById("receiptPreview");
+        preview.src = uploadedReceiptDataUrl;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      if (!uploadedReceiptDataUrl) {
+        alert("Please upload your payment receipt screenshot first.");
+        return;
+      }
+
+      const { qty, total } = recalculateTotal();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("deliveryAddress").value.trim();
+      const size = document.getElementById("sizeSelect").value;
+      const method =
+        document.getElementById("paymentMethod").value === "bank"
+          ? "Bank Transfer"
+          : "Telebirr";
+      const orderId = "BF-" + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById("confirmationDetails").innerHTML = `
+        <strong>Order ID:</strong> ${orderId}<br />
+        <strong>Customer:</strong> ${name} (${phone})<br />
+        <strong>Delivery Address:</strong> ${address}<br />
+        <strong>Item:</strong> ${selectedItem.name} (Size: ${size}, Qty: ${qty})<br />
+        <strong>Payment Method:</strong> ${method}<br />
+        <strong>Total Paid:</strong> ${total.toLocaleString()} ETB
+      `;
+
+      document.getElementById("confirmedReceiptImg").src = uploadedReceiptDataUrl;
+      const card = document.getElementById("confirmationCard");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    recalculateTotal();
+  </script>
+</body>
+</html>

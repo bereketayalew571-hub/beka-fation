@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — BEKA FASHION</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-badge">BF</span>
+        <span class="logo-text">BEKA <span class="logo-accent">FASHION</span></span>
+      </a>
+      <nav class="top-nav">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Collections</a>
+        <a href="products.html" class="active">Shop Items</a>
+        <a href="order.html">Order &amp; Pay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-head">
+        <h1 id="collectionTitle">BEKA FASHION Collection</h1>
+        <p>Select any item to proceed to Order, Payment (Bank / Telebirr), and Delivery.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn" data-cat="all" onclick="filterCategory('all')">All Items</button>
+        <button class="filter-btn" data-cat="men" onclick="filterCategory('men')">Men's Collection (10)</button>
+        <button class="filter-btn" data-cat="women" onclick="filterCategory('women')">Women's Collection (10)</button>
+        <button class="filter-btn" data-cat="kids" onclick="filterCategory('kids')">Kids' Collection (10)</button>
+        <button class="filter-btn" data-cat="shoes" onclick="filterCategory('shoes')">Shoes &amp; Accessories</button>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 BEKA FASHION — Fashion Store &amp; Delivery</p>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      // Men's Collection (10 items)
+      { id: "m1", category: "men", name: "Oversized Graphic Hoodie", price: 2400, image: "images/men1.jpg" },
+      { id: "m2", category: "men", name: "Classic Cotton T-Shirt", price: 1100, image: "images/men2.jpg" },
+      { id: "m3", category: "men", name: "Baggy Tracksuit / Tuta Set", price: 3500, image: "images/men3.jpg" },
+      { id: "m4", category: "men", name: "Baggy Vintage Jeans", price: 2800, image: "images/men4.jpg" },
+      { id: "m5", category: "men", name: "Old School Varsity Jacket", price: 3800, image: "images/men5.jpg" },
+      { id: "m6", category: "men", name: "Multi-Pocket Cargo Pants", price: 2600, image: "images/men6.jpg" },
+      { id: "m7", category: "men", name: "Slim Fit Polo Shirt", price: 1450, image: "images/men7.jpg" },
+      { id: "m8", category: "men", name: "Retro Windbreaker Jacket", price: 3100, image: "images/men8.jpg" },
+      { id: "m9", category: "men", name: "Classic Denim Jacket", price: 3200, image: "images/men9.jpg" },
+      { id: "m10", category: "men", name: "Heavyweight Sweatshirt", price: 2100, image: "images/men10.jpg" },
+
+      // Women's Collection (10 items)
+      { id: "w1", category: "women", name: "Modern Modest Abaya", price: 3200, image: "images/women1.jpg" },
+      { id: "w2", category: "women", name: "Flowy Maxi Dress", price: 2850, image: "images/women2.jpg" },
+      { id: "w3", category: "women", name: "Crop Top & Skirt Set", price: 2400, image: "images/women3.jpg" },
+      { id: "w4", category: "women", name: "Wide-Leg Palazzo Trousers", price: 2150, image: "images/women4.jpg" },
+      { id: "w5", category: "women", name: "Classic Denim Jeans", price: 2500, image: "images/women5.jpg" },
+      { id: "w6", category: "women", name: "Tailored Blazer & Trouser Set", price: 3900, image: "images/women6.jpg" },
+      { id: "w7", category: "women", name: "Knit Cardigan", price: 1850, image: "images/women7.jpg" },
+      { id: "w8", category: "women", name: "Satin / Silk Blouse", price: 1950, image: "images/women8.jpg" },
+      { id: "w9", category: "women", name: "Casual Jumpsuit", price: 2750, image: "images/women9.jpg" },
+      { id: "w10", category: "women", name: "Cozy Hoodie & Jogger Set", price: 3100, image: "images/women10.jpg" },
+
+      // Kids' Collection (10 items)
+      { id: "k1", category: "kids", name: "Kids Cozy Hoodie", price: 1650, image: "images/kids2.jpg" },
+      { id: "k2", category: "kids", name: "Kids Graphic T-Shirt & Shorts", price: 1400, image: "images/kids2.jpg" },
+      { id: "k3", category: "kids", name: "Kids Tracksuit / Tuta Set", price: 2100, image: "images/kids3.jpg" },
+      { id: "k4", category: "kids", name: "Kids Stretch Denim Jeans", price: 1750, image: "images/kids4.jpg" },
+      { id: "k5", category: "kids", name: "Kids Party / Occasion Outfit", price: 2350, image: "images/kids5.jpg" },
+      { id: "k6", category: "kids", name: "Kids Knit Cardigan", price: 1550, image: "images/kids6.jpg" },
+      { id: "k7", category: "kids", name: "Kids Casual Button Shirt", price: 1350, image: "images/kids7.jpg" },
+      { id: "k8", category: "kids", name: "Kids Joggers & Tee Set", price: 1850, image: "images/kids8.jpg" },
+      { id: "k9", category: "kids", name: "Kids Lightweight Jacket", price: 2200, image: "images/kids9.jpg" },
+      { id: "k10", category: "kids", name: "Kids Comfy Lounge Set", price: 1500, image: "images/kids10.jpg" },
+
+      // Shoes & Accessories (Starter items)
+      { id: "s1", category: "shoes", name: "Nike Air Force Sneakers", price: 4200, image: "images/shoes1.jpg" },
+      { id: "s2", category: "shoes", name: "Air Jordan High Sneakers", price: 4800, image: "images/shoes2.jpg" }
+    ];
+
+    const CATEGORY_LABELS = {
+      all: "All Fashion Collections",
+      men: "Men's Collection",
+      women: "Women's Collection",
+      kids: "Kids' Collection",
+      shoes: "Shoes & Accessories"
+    };
+
+    function filterCategory(cat) {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+
+      document.getElementById("collectionTitle").textContent =
+        CATEGORY_LABELS[cat] || "BEKA FASHION Collection";
+
+      const list = cat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat);
+      const grid = document.getElementById("productsGrid");
+
+      grid.innerHTML = list
+        .map(
+          (item) => `
+          <div class="product-card">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='images/boutique.jpg'" />
+            <div class="product-info">
+              <span class="product-cat-tag">${item.category}</span>
+              <h3 class="product-name">${item.name}</h3>
+              <div class="product-price">${item.price.toLocaleString()} ETB</div>
+            </div>
+            <button class="select-order-btn" onclick="selectForOrder('${item.id}')">
+              Order Now &rarr;
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function selectForOrder(id) {
+      const selected = PRODUCTS.find((p) => p.id === id);
+      if (selected) {
+        localStorage.setItem("bekaSelectedItem", JSON.stringify(selected));
+        window.location.href = "order.html";
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get("cat") || "all";
+    filterCategory(initialCat);
+  </script>
+</body>
+</html>
